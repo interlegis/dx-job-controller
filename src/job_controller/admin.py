@@ -133,10 +133,14 @@ class CronjobAdmin(admin.ModelAdmin):
                 messages.ERROR,
             )
             return
-        sched.run_job()
+        sched.start = timezone.now()
+        sched.save()
         self.message_user(
             request,
-            _("Job executed!"),
+            _(
+                "The job was scheduled to run now. "
+                "It will be executed on the next cron run."
+            ),
             messages.SUCCESS,
         )
         return redirect(

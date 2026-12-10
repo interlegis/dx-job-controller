@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-22 09:10-0300\n"
+"POT-Creation-Date: 2026-12-10 14:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,140 +18,147 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: job_controller/admin.py:32
+#: admin.py:32
 msgid "view/run"
 msgstr "Ver/executar"
 
-#: job_controller/admin.py:97
+#: admin.py:97
 msgid "next schedule"
 msgstr "próximo agendamento"
 
-#: job_controller/admin.py:101
+#: admin.py:101
 msgid "No schedules for this job"
 msgstr "Sem agendamentos para este job"
 
-#: job_controller/admin.py:103
+#: admin.py:103
 #, python-brace-format
 msgid "scheduled start for {start}"
 msgstr "início agendado para {start}"
 
-#: job_controller/admin.py:107
+#: admin.py:107
 #, python-brace-format
 msgid "running since {start}"
 msgstr "executando deste {start}"
 
-#: job_controller/admin.py:111
+#: admin.py:111
 #, python-brace-format
 msgid "executed at {started}, taking {time_spent} to complete"
 msgstr "executado em {started}, gastando {time_spent} para terminar"
 
-#: job_controller/admin.py:118 admin.py:197
+#: admin.py:118 admin.py:201
 msgid "run"
 msgstr "executar"
 
-#: job_controller/admin.py:130 admin.py:211
+#: admin.py:130 admin.py:215
 #, python-brace-format
 msgid "This schedule cannot be executed because its status is {status}"
 msgstr "Este agendamento não pode ser executado porque seu status é {status}"
 
-#: job_controller/admin.py:139 admin.py:219
+#: admin.py:141
+msgid ""
+"The job was scheduled to run now. It will be executed on the next cron run."
+msgstr ""
+"O job foi agendado para executar agora. Ele será executado na próxima execução do cron."
+
+#: admin.py:223
 msgid "Job executed!"
 msgstr "Job executado!"
 
-#: job_controller/admin.py:225
+#: admin.py:229
 msgid "Job cannot be runned!"
 msgstr "Job não pode ser executado!"
 
-#: job_controller/jobs/job_controller.py:25
+#: jobs/job_controller.py:25
 msgid "Main job controller"
 msgstr "Job controlador principal"
 
-#: job_controller/jobs/job_controller.py:28
+#: jobs/job_controller.py:28
 msgid "Running job controller"
 msgstr "Executando o controlador de jobs"
 
-#: job_controller/jobs/job_controller.py:44
+#: jobs/job_controller.py:44
 msgid "Remove from the jobs table those that were removed from the code..."
 msgstr "Remover da tabela de jobs aqueles que foram removidos do código..."
 
-#: job_controller/jobs/job_controller.py:61
+#: jobs/job_controller.py:61
 msgid "Update the jobs table with the new jobs that have been created..."
 msgstr "Atualizar a tabela de jobs com novos jobs que foram criados..."
 
-#: job_controller/jobs/job_controller.py:87
+#: jobs/job_controller.py:87
 #, python-brace-format
 msgid "New job found at {app_name}: {job_name}: {help}"
 msgstr "Novo job encontrado em {app_name}: {job_name}: {help}"
 
-#: job_controller/jobs/job_controller.py:94
+#: jobs/job_controller.py:94
 msgid "Run scheduled jobs..."
 msgstr "Executar jobs agendados..."
 
-#: job_controller/jobs/job_controller.py:105
+#: jobs/job_controller.py:105
 msgid "no job to run"
 msgstr "nenhum job para executar"
 
-#: job_controller/jobs/job_controller.py:109
+#: jobs/job_controller.py:109
 #, python-brace-format
 msgid "{job_name} started at {start}"
 msgstr "{job_name} iniciado em {start}"
 
-#: job_controller/jobs/job_controller.py:119
+#: jobs/job_controller.py:119
 #, python-brace-format
 msgid "Error trying run job {job_name}: job schedule in '{status}' status."
-msgstr "Erro ao tentar executar o job {job_name}: agendamento com status {status}."
+msgstr ""
+"Erro ao tentar executar o job {job_name}: agendamento com status {status}."
 
-#: job_controller/jobs/job_controller.py:128
+#: jobs/job_controller.py:128
 #, python-brace-format
 msgid "{job_name} finished at {finish}"
 msgstr "{job_name} concluído em {finish}"
 
-#: job_controller/jobs/job_controller.py:135
+#: jobs/job_controller.py:135
 msgid "Create schedule for next run..."
 msgstr "Criar agendamento para a próxima execução..."
 
-#: job_controller/jobs/job_controller.py:146
+#: jobs/job_controller.py:146
 #, python-brace-format
 msgid "Scheduled job {job_name} for {start}"
 msgstr "Job {job_name} agendado para {start}"
 
-#: job_controller/jobs/job_controller.py:153
+#: jobs/job_controller.py:153
 msgid "Delete old logs..."
 msgstr "Apagar logs antigos..."
 
-#: job_controller/jobs/job_controller.py:168
+#: jobs/job_controller.py:168
 #, python-brace-format
 msgid "one log deleted from '{job}' job"
 msgid_plural "{count} logs deleted from '{job}' job"
 msgstr[0] "um log apagado do job '{job}'"
 msgstr[1] "{count} logs apagados do job '{job}'"
 
-#: job_controller/jobs/job_controller.py:176
+#: jobs/job_controller.py:176
 msgid "Generate log summary and send by email..."
 msgstr "Gerar sumário de logs e enviar por e-mail..."
 
-#: job_controller/jobs/job_controller.py:206
+#: jobs/job_controller.py:206
 #, python-brace-format
 msgid "Digest JOB: {job_name}"
 msgstr "Resumo do JOB: {job_name}"
 
-#: job_controller/models.py:17
+#: models.py:17
 msgid "app"
 msgstr "aplicativo"
 
-#: job_controller/models.py:18
+#: models.py:18
 msgid "job"
 msgstr "job"
 
-#: job_controller/models.py:20
+#: models.py:20
 msgid "Never execute this job"
 msgstr "Nunca execute este job"
 
-#: job_controller/models.py:23
+#: models.py:23
 msgid "CRON expression"
 msgstr "expressão CRON"
 
-#: job_controller/models.py:26
+#: models.py:26
 msgid ""
 "\n"
 "            Use expressions in standard CRON format:<br/>\n"
@@ -169,11 +176,11 @@ msgstr ""
 "a>\n"
 "            "
 
-#: job_controller/models.py:34
+#: models.py:34
 msgid "days to retain log"
 msgstr "dias para reter log"
 
-#: job_controller/models.py:36
+#: models.py:36
 msgid ""
 "Number of days that execution logs will be kept in the database. Zero means "
 "the log will never be deleted."
@@ -181,11 +188,11 @@ msgstr ""
 "Número de dias que os logs de execução serão mantidos no banco de dados. "
 "Zero significa que os log nunca devem ser apagados."
 
-#: job_controller/models.py:42
+#: models.py:42
 msgid "email recipient(s)"
 msgstr "caixa(s) de e-mail"
 
-#: job_controller/models.py:44
+#: models.py:44
 msgid ""
 "E-mails to send job execution reports.<br/>Enter one email address per line. "
 "Leave empty to not send e-mail reports"
@@ -193,11 +200,11 @@ msgstr ""
 "E-mails para enviar relatórios de execução do job.<br/>Entre um endereço de "
 "e-mail por linha. Deixe vazio para não enviar relatórios por e-mail"
 
-#: job_controller/models.py:51
+#: models.py:51
 msgid "days to digest"
 msgstr "Dias para digest"
 
-#: job_controller/models.py:54
+#: models.py:54
 msgid ""
 "How many days to wait to make a summary of reports.<br/>zero means the email "
 "should be sent immediately after execution."
@@ -206,162 +213,162 @@ msgstr ""
 "significa que o e-mail com relatório deve ser enviado imediatamente após a "
 "execução."
 
-#: job_controller/models.py:59
+#: models.py:59
 msgid "report just errors"
 msgstr "reportar apenas erros"
 
-#: job_controller/models.py:62
+#: models.py:62
 msgid "Send reports by email only when job execution error occurs"
 msgstr ""
 "Enviar relatórios por e-mail apenas quando ocorrer erros na execução do job"
 
-#: job_controller/models.py:66
+#: models.py:66
 msgid "last digest submission"
 msgstr "último envio do resumo"
 
-#: job_controller/models.py:76
+#: models.py:76
 msgid "description"
 msgstr "descrição"
 
-#: job_controller/models.py:81
+#: models.py:81
 #, python-brace-format
 msgid "The job {app_name}.{job_name} was not found."
 msgstr "O job {app_name}.{job_name} não foi encontrado."
 
-#: job_controller/models.py:96
+#: models.py:96
 msgid "Cron job"
 msgstr "Job de cron"
 
-#: job_controller/models.py:97
+#: models.py:97
 msgid "Cron jobs"
 msgstr "Jobs de cron"
 
-#: job_controller/models.py:109
+#: models.py:109
 #, python-brace-format
 msgid "The JOB routine {job_name} of the app {app_name} was not found."
 msgstr ""
 "A rotina de job {job_name} do aplicativo {app_name} não foi encontrada."
 
-#: job_controller/models.py:137
+#: models.py:137
 #, python-brace-format
 msgid "Job aborted with error: {str_err}"
 msgstr "Job abortado com erro: {str_err}"
 
-#: job_controller/models.py:168
+#: models.py:168
 msgid "Scheduled"
 msgstr "Agendado"
 
-#: job_controller/models.py:169
+#: models.py:169
 msgid "Running"
 msgstr "Executando"
 
-#: job_controller/models.py:170
+#: models.py:170
 msgid "Finished"
 msgstr "Concluído"
 
-#: job_controller/models.py:173
+#: models.py:173
 msgid "cron job"
 msgstr "job de cron"
 
-#: job_controller/models.py:175
+#: models.py:175
 msgid "start at"
 msgstr "iniciar em"
 
-#: job_controller/models.py:176
+#: models.py:176
 msgid "started at"
 msgstr "iniciado em"
 
-#: job_controller/models.py:178
+#: models.py:178
 msgid "status"
 msgstr "status"
 
-#: job_controller/models.py:184
+#: models.py:184
 msgid "time spent on execution"
 msgstr "tempo gasto na execução"
 
-#: job_controller/models.py:186
+#: models.py:186
 msgid "execution result"
 msgstr "resultado da execução"
 
-#: job_controller/models.py:187
+#: models.py:187
 msgid "has errors"
 msgstr "possui erros"
 
-#: job_controller/models.py:192
+#: models.py:192
 msgid "run schedule"
 msgstr "executar agendamento"
 
-#: job_controller/models.py:193
+#: models.py:193
 msgid "run schedules"
 msgstr "executar agendamentos"
 
-#: job_controller/models.py:204
+#: models.py:204
 msgid "no time"
 msgstr "nenhum tempo"
 
-#: job_controller/models.py:209
+#: models.py:209
 #, python-brace-format
 msgid "one day"
 msgid_plural "{days} days"
 msgstr[0] "um dia"
 msgstr[1] "{days} dias"
 
-#: job_controller/models.py:219
+#: models.py:219
 #, python-brace-format
 msgid "one hour"
 msgid_plural "{hours} hours"
 msgstr[0] "uma hora"
 msgstr[1] "{hours} horas"
 
-#: job_controller/models.py:226
+#: models.py:226
 #, python-brace-format
 msgid "one minute"
 msgid_plural "{minutes} minutes"
 msgstr[0] "um minuto"
 msgstr[1] "{minutes} minutos"
 
-#: job_controller/models.py:232
+#: models.py:233
 #, python-brace-format
 msgid "one second"
 msgid_plural "{seconds} seconds"
 msgstr[0] "um segundo"
 msgstr[1] "{seconds} segundos"
 
-#: job_controller/models.py:240
+#: models.py:240
 #, python-brace-format
 msgid "one microsecond"
 msgid_plural "{microseconds} microseconds"
 msgstr[0] "um microssegundo"
 msgstr[1] "{microseconds} microssegundos"
 
-#: job_controller/models.py:249
+#: models.py:249
 #, python-brace-format
 msgid "{job_name}: scheduled start for {start}."
 msgstr "{job_name}: início agendado para {start}."
 
-#: job_controller/models.py:254
+#: models.py:254
 #, python-brace-format
 msgid "{job_name}: running since {started}"
 msgstr "{job_name}: executando desde {started}"
 
-#: job_controller/models.py:259
+#: models.py:259
 #, python-brace-format
 msgid "{job_name}: run on {started}, taking {time_spent} to complete"
 msgstr ""
 "{job_name}: executado em {started}, gastando {time_spent} para concluir"
 
-#: job_controller/templates/job_controller/digest_html.html:5
-#: job_controller/templates/job_controller/digest_txt.html:1
+#: templates/job_controller/digest_html.html:5
+#: templates/job_controller/digest_txt.html:1
 msgid "report"
 msgstr "relatório"
 
-#: job_controller/templates/job_controller/digest_html.html:7
-#: job_controller/templates/job_controller/digest_txt.html:1
+#: templates/job_controller/digest_html.html:7
+#: templates/job_controller/digest_txt.html:1
 #, python-format
 msgid "Last %(digest_days)s days"
 msgstr "Últimos %(digest_days)s dias"
 
-#: job_controller/templates/job_controller/digest_html.html:15
+#: templates/job_controller/digest_html.html:15
 #, python-format
 msgid ""
 "\n"
@@ -372,12 +379,12 @@ msgstr ""
 "          executado em %(started)s gastando %(time_spent)s para concluir:\n"
 "        "
 
-#: job_controller/templates/job_controller/digest_html.html:20
-#: job_controller/templates/job_controller/digest_txt.html:4
+#: templates/job_controller/digest_html.html:20
+#: templates/job_controller/digest_txt.html:4
 msgid " no reports"
 msgstr " nenhum relatório"
 
-#: job_controller/templates/job_controller/digest_txt.html:4
+#: templates/job_controller/digest_txt.html:4
 #, python-format
 msgid "* runned at %(started)s taking %(time_spent)s to finish:"
 msgstr "* executado em %(started)s gastando %(time_spent)s para concluir:"
