@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 14:00+0000\n"
+"POT-Creation-Date: 2026-12-14 14:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,55 +18,48 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: admin.py:32
-msgid "view/run"
-msgstr "Ver/executar"
-
-#: admin.py:97
-msgid "next schedule"
-msgstr "próximo agendamento"
-
-#: admin.py:101
-msgid "No schedules for this job"
-msgstr "Sem agendamentos para este job"
-
-#: admin.py:103
-#, python-brace-format
-msgid "scheduled start for {start}"
-msgstr "início agendado para {start}"
-
-#: admin.py:107
-#, python-brace-format
-msgid "running since {start}"
-msgstr "executando deste {start}"
-
-#: admin.py:111
-#, python-brace-format
-msgid "executed at {started}, taking {time_spent} to complete"
-msgstr "executado em {started}, gastando {time_spent} para terminar"
-
-#: admin.py:118 admin.py:201
-msgid "run"
-msgstr "executar"
-
-#: admin.py:130 admin.py:215
+#: admin.py:23
 #, python-brace-format
 msgid "This schedule cannot be executed because its status is {status}"
 msgstr "Este agendamento não pode ser executado porque seu status é {status}"
 
-#: admin.py:141
+#: admin.py:34
 msgid ""
 "The job was scheduled to run now. It will be executed on the next cron run."
 msgstr ""
-"O job foi agendado para executar agora. Ele será executado na próxima execução do cron."
+"O job foi agendado para executar agora. Ele será executado na próxima "
+"execução do cron."
 
-#: admin.py:223
-msgid "Job executed!"
-msgstr "Job executado!"
+#: admin.py:68
+msgid "view/run"
+msgstr "Ver/executar"
 
-#: admin.py:229
-msgid "Job cannot be runned!"
-msgstr "Job não pode ser executado!"
+#: admin.py:134
+msgid "next schedule"
+msgstr "próximo agendamento"
+
+#: admin.py:138
+msgid "No schedules for this job"
+msgstr "Sem agendamentos para este job"
+
+#: admin.py:140
+#, python-brace-format
+msgid "scheduled start for {start}"
+msgstr "início agendado para {start}"
+
+#: admin.py:144
+#, python-brace-format
+msgid "running since {start}"
+msgstr "executando deste {start}"
+
+#: admin.py:148
+#, python-brace-format
+msgid "executed at {started}, taking {time_spent} to complete"
+msgstr "executado em {started}, gastando {time_spent} para terminar"
+
+#: admin.py:155 admin.py:212
+msgid "run"
+msgstr "executar"
 
 #: jobs/job_controller.py:25
 msgid "Main job controller"
@@ -388,3 +381,9 @@ msgstr " nenhum relatório"
 #, python-format
 msgid "* runned at %(started)s taking %(time_spent)s to finish:"
 msgstr "* executado em %(started)s gastando %(time_spent)s para concluir:"
+
+#~ msgid "Job executed!"
+#~ msgstr "Job executado!"
+
+#~ msgid "Job cannot be runned!"
+#~ msgstr "Job não pode ser executado!"

@@ -10,6 +10,42 @@ from django_extensions.management.jobs import get_job, get_jobs
 from .models import Cronjob, JobSchedule
 
 
+def run_job(request, modeladmin, object_id):
+    if issubclass(modeladmin.model, Cronjob):
+        cronjob = get_object_or_404(Cronjob, id=object_id)
+        sched = cronjob.next_schedule()
+    else:
+        sched = get_object_or_404(JobSchedule, id=object_id)
+    if sched.status != JobSchedule.STATUS_SCHEDULED:
+        modeladmin.message_user(
+            request,
+            _(
+                "This schedule cannot be executed because its "
+                "status is {status}"
+            ).format(status=sched.get_status_display()),
+            messages.ERROR,
+        )
+        return
+    sched.start = timezone.now()
+    sched.save()
+    modeladmin.message_user(
+        request,
+        _(
+            "The job was scheduled to run now. "
+            "It will be executed on the next cron run."
+        ),
+        messages.SUCCESS,
+    )
+    if issubclass(modeladmin.model, Cronjob):
+        return redirect(
+            "admin:job_controller_cronjob_change", object_id=object_id
+        )
+    else:
+        return redirect(
+            "admin:job_controller_jobschedule_changelist", object_id=sched.id
+        )
+
+
 class JobScheduleInline(admin.TabularInline):
     model = JobSchedule
     fields = [
@@ -33,7 +69,7 @@ class JobScheduleInline(admin.TabularInline):
     def get_runner(self, sched):
         if sched.status == JobSchedule.STATUS_SCHEDULED:
             url = reverse(
-                "admin:job_controller_jobschedule_runjob", args=[sched.id]
+                "admin:job_controller_cronjob_runjob", args=[sched.job.id]
             )
             return f"<a href='{url}' title='{_('Run')}'>{_('Run')}</a>"
         elif sched.status == JobSchedule.STATUS_FINISHED:
@@ -82,7 +118,8 @@ class CronjobAdmin(admin.ModelAdmin):
         my_urls = [
             path(
                 "<path:object_id>/runjob/",
-                self.admin_site.admin_view(self.run_job),
+                self.admin_site.admin_view(run_job),
+                {"modeladmin": self},
                 name="%s_%s_runjob" % model_info,
             ),
         ]
@@ -120,33 +157,6 @@ class CronjobAdmin(admin.ModelAdmin):
         url = reverse("admin:job_controller_cronjob_runjob", args=[job.id])
         return f"<a href='{url}'>{_('run')}</a>"
 
-    def run_job(self, request, object_id):
-        cronjob = get_object_or_404(Cronjob, id=object_id)
-        sched = cronjob.next_schedule()
-        if sched.status != JobSchedule.STATUS_SCHEDULED:
-            self.message_user(
-                request,
-                _(
-                    "This schedule cannot be executed because its "
-                    "status is {status}"
-                ).format(status=sched.get_status_display()),
-                messages.ERROR,
-            )
-            return
-        sched.start = timezone.now()
-        sched.save()
-        self.message_user(
-            request,
-            _(
-                "The job was scheduled to run now. "
-                "It will be executed on the next cron run."
-            ),
-            messages.SUCCESS,
-        )
-        return redirect(
-            "admin:job_controller_jobschedule_change", object_id=sched.id
-        )
-
 
 @admin.register(JobSchedule)
 class JobScheduleAdmin(admin.ModelAdmin):
@@ -179,7 +189,8 @@ class JobScheduleAdmin(admin.ModelAdmin):
         my_urls = [
             path(
                 "<path:object_id>/runjob/",
-                self.admin_site.admin_view(self.run_job),
+                self.admin_site.admin_view(run_job),
+                {"modeladmin": self},
                 name="%s_%s_runjob" % model_info,
             ),
         ]
@@ -206,29 +217,3 @@ class JobScheduleAdmin(admin.ModelAdmin):
             )
             return f"<a href='{url}'>{_('run')}</a>"
         return ""
-
-    def run_job(self, request, object_id):
-        sched = get_object_or_404(JobSchedule, id=object_id)
-        if sched.status != JobSchedule.STATUS_SCHEDULED:
-            raise PermissionDenied(
-                _(
-                    "This schedule cannot be executed because "
-                    "its status is {status}"
-                ).format(status=sched.get_status_display())
-            )
-        try:
-            sched.run_job()
-            self.message_user(
-                request,
-                _("Job executed!"),
-                messages.SUCCESS,
-            )
-        except JobSchedule.DoesNotExecute:
-            self.message_user(
-                request,
-                _("Job cannot be runned!"),
-                messages.ERROR,
-            )
-        return redirect(
-            "admin:job_controller_jobschedule_change", object_id=object_id
-        )
