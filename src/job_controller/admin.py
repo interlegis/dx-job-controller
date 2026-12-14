@@ -25,17 +25,17 @@ def run_job(request, modeladmin, object_id):
             ).format(status=sched.get_status_display()),
             messages.ERROR,
         )
-        return
-    sched.start = timezone.now()
-    sched.save()
-    modeladmin.message_user(
-        request,
-        _(
-            "The job was scheduled to run now. "
-            "It will be executed on the next cron run."
-        ),
-        messages.SUCCESS,
-    )
+    else:
+        sched.start = timezone.now()
+        sched.save()
+        modeladmin.message_user(
+            request,
+            _(
+                "The job was scheduled to run now. "
+                "It will be executed on the next cron run."
+            ),
+            messages.SUCCESS,
+        )
     if issubclass(modeladmin.model, Cronjob):
         return redirect(
             "admin:job_controller_cronjob_change", object_id=object_id
