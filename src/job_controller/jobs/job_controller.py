@@ -1,4 +1,7 @@
-import threading
+import os
+import django
+from concurrent.futures import ProcessPoolExecutor, TimeoutError, as_completed
+from django.db import connections
 from django.db.models import F
 from django.conf import settings
 from django.core.mail import send_mail
@@ -9,6 +12,7 @@ from django.utils.translation import gettext as _, ngettext
 from django_extensions.management.jobs import BaseJob
 from django_extensions.management.jobs import get_job, get_jobs
 from job_controller.models import Cronjob, JobSchedule
+from job_controller.workers import init_worker, run_schedule_worker
 
 WHEN_SETS = {
     "minutely": "* * * * *",
@@ -92,43 +96,43 @@ class Job(BaseJob):
     def run_scheduled(self):
         """Run scheduled jobs"""
         print("\t", _("Run scheduled jobs..."))
-        for schedule in JobSchedule.objects.filter(
+
+        settings_module = os.environ.get("DJANGO_SETTINGS_MODULE", None)
+        if settings_module is None:
+            print(
+                "\t",
+                _("The DJANGO_SETTINGS_MODULE environment variable is not set"),
+            )
+            return
+
+        schedules = JobSchedule.objects.filter(
             job__never_execute=False,
             status=JobSchedule.STATUS_SCHEDULED,
             start__lte=timezone.localtime(),
-        ):
-            thread = threading.Thread(target=self._job_starter, args=[schedule])
-            thread.start()
-
-    def _job_starter(self, schedule):
-        if schedule is None or not isinstance(schedule, JobSchedule):
-            print("\t\t", _("no job to run"))
-            return
-        print(
-            "\t\t",
-            _("{job_name} started at {start}").format(
-                job_name=schedule.job.job_name, start=timezone.localtime()
-            ),
-        )
-        try:
-            schedule.run_job()
-        except JobSchedule.DoesNotExecute:
-            print(
-                "\t\t",
-                _(
-                    "Error trying run job {job_name}: "
-                    "job schedule in '{status}' status."
-                ).format(
-                    job_name=schedule.job.job_name,
-                    status=schedule.get_status_display(),
-                ),
-            )
-        print(
-            "\t\t",
-            _("{job_name} finished at {finish}").format(
-                job_name=schedule.job.job_name, finish=timezone.localtime()
-            ),
-        )
+        ).select_related("job")
+        with ProcessPoolExecutor(
+            initializer=init_worker, initargs=(settings_module,)
+        ) as executor:
+            future_to_schedule = {
+                executor.submit(run_schedule_worker, schedule.id): schedule
+                for schedule in schedules
+            }
+            for fut in as_completed(future_to_schedule):
+                schedule = future_to_schedule[fut]
+                schedule.refresh_from_db()
+                try:
+                    message = fut.result()
+                    info = _("Process {job_name} completed: {message}.").format(
+                        job_name=schedule.job.job_name, message=message
+                    )
+                except Exception as e:
+                    info = _(
+                        "Process {job_name} aborted by error '{err_msg}'"
+                    ).format(job_name=schedule.job.job_name, err_msg=str(e))
+                print("\t", info)
+                if schedule.status != JobSchedule.STATUS_FINISHED:
+                    schedule.status = JobSchedule.STATUS_FINISHED
+                    schedule.save()
 
     def schedule_jobs(self):
         """Create schedule for next run"""
